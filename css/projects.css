@@ -1,0 +1,153 @@
+/* =====================================================
+   ГРИДЫ пр 6 в style.css общие стили (шрифты, цвета, кнопки, шапка)
+
+/* Каркас чтобы при 0 поиске страница не была огромной (футер и хедер кайфуют без) */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr); /* колонка не шире окна */
+  min-height: 100vh;
+}
+
+
+/* Панель фильтра слева, поиск справа.*/
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.search {
+  justify-self: end; /* прижал к правому краю колонки */
+  width: 100%;
+  max-width: 325px;
+}
+
+
+/* Главная сетка: карточки проектов */
+.projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); /* первый автоматом ставит сколько влезает, минмакс для телефона и разрешает сжаться */
+  gap: 48px 20px; /* расстояние между карточками строки + столбцы */
+}
+
+.projects-list__item {
+  display: grid; /* карточка растягивается на всю высоту строки */
+}
+
+/* скрытые фильтром карточки или пустой список */
+.projects-list[hidden],
+.projects-list__item[hidden] {
+  display: none;
+}
+
+
+/* Структура карточки */
+.project-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  min-width: 0; /* длинный текст не расширяет колонку */
+}
+
+/* кадр: картинка и слой с бейджем лежат в одной ячейке сетки (grid-area: 1 / 1),
+   поэтому слой оказывается поверх картинки */
+.project-card__media {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.project-card__img,
+.project-card__overlay {
+  grid-area: 1 / 1; /* 1 горизонтальная + 1 вертикальная */
+}
+
+.project-card__img {
+  width: 100%;
+}
+
+.project-card__overlay {
+  margin-left: 0; /* здесь это делает сетка */
+}
+
+.project-card__body {
+  min-width: 0;
+}
+
+.project-card__title {
+  overflow-wrap: anywhere; /* длинное слово переносится, а не вылезает из карточки */
+}
+
+
+/* Подвал тоже гридами*/
+
+    /* Внешняя про проект и линки */
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 40px 20px;
+}
+
+.footer__about {
+  margin-right: 0;
+}
+
+/* внутренняя про ссылки */
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  align-items: start;
+  gap: 32px 20px;
+}
+
+.footer__col {
+  min-width: 0;
+}
+
+.footer__links a {
+  overflow-wrap: anywhere;
+}
+
+
+/* Пустое состояние фильтра или поиска */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(32px, 6vw, 80px) 24px;
+  border: 1px dashed #29292F;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+.empty__title {
+  overflow-wrap: anywhere;
+}
+
+.empty__text {
+  color: #98979E;
+}
+
+/* две кнопки по 220 px */
+.empty__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 220px));
+  width: 100%;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* светлая тема */
+[data-theme="light"] .empty {
+  border-color: #D6D5CF;
+}
+
+[data-theme="light"] .empty__text {
+  color: #5C5C64;
+}

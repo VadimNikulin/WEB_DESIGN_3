@@ -1,0 +1,1125 @@
+/* главная страница Flexbox пр 5 */
+
+@font-face {
+  font-family: "Blender Pro";
+  src: url("../fonts/blender-pro-medium.woff") format("woff");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-regular.woff") format("woff");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-semibold.woff") format("woff");
+  font-weight: 600;
+}
+
+/* ---------- Сброс ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* якоря не прячутся под шапкой */
+}
+
+body {
+  margin: 0;
+  background-color: #0B0B0D;
+  color: #F2F1EE;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  transition: 0.25s;
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #FF5A1F;
+  outline-offset: 3px;
+}
+
+/* текст только для экранных дикторов */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* контейнер: 1360 px контента + поля по 24 px */
+.container {
+  max-width: 1408px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Типографика ---------- */
+/* все заголовки и подписи шрифтом Blender Pro */
+.title-xl,
+.title-l,
+.title-m,
+.logo__name,
+.stat__value,
+.service-card__price,
+.overline,
+.tag,
+.hero__scroll,
+.service-card__term-label,
+.footer__col-title,
+.projects__count,
+.btn-round,
+.btn,
+.link-arrow,
+.nav__link,
+.chip,
+.client-card__avatar {
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+}
+
+/* мелкие подписи капсом: 12 px */
+.overline,
+.tag,
+.hero__scroll,
+.service-card__term-label,
+.footer__col-title,
+.projects__count {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* текст кнопок и ссылок: 16 px */
+.btn,
+.link-arrow,
+.nav__link,
+.chip,
+.client-card__avatar {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* заголовки уменьшаются вместе с экраном, но не меньше минимума */
+.title-xl {
+  font-size: clamp(36px, 3.4vw + 24px, 72px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.title-l {
+  font-size: clamp(30px, 1.1vw + 20px, 40px);
+  line-height: 1.2;
+}
+
+.title-m,
+.logo__name,
+.stat__value,
+.service-card__price {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.lead {
+  font-size: clamp(17px, 0.25vw + 15.2px, 20px);
+  line-height: 1.6;
+  color: #98979E;
+}
+
+.text-s {
+  font-size: 14px;
+  line-height: 24px;
+  color: #98979E;
+}
+
+.overline {
+  color: #FF5A1F;
+}
+
+/* ---------- Иконки и картинки под тему ----------
+   Иконки — SVG-файлы из Figma в папке icons/. У иконок, которые
+   меняют цвет вместе с темой, по два файла: -dark и -light.
+   Здесь прячем лишнюю версию. */
+.icon {
+  flex: none;
+}
+
+.for-light {
+  display: none;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 56px;
+  padding: 15px 31px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.btn--m {
+  min-height: 40px;
+  padding: 7px 23px;
+}
+
+.btn--primary {
+  background-color: #FF5A1F;
+  color: #0B0B0D;
+}
+
+.btn--primary:hover {
+  background-color: #FF7A47;
+  box-shadow: 0 8px 32px rgba(255, 90, 31, 0.5);
+}
+
+.btn--primary:active {
+  background-color: #E04A14;
+  box-shadow: none;
+}
+
+.btn--secondary {
+  background-color: #18181C;
+  border-color: #29292F;
+}
+
+.btn--secondary:hover {
+  background-color: #1E1E23;
+  border-color: #6A6A72;
+}
+
+.btn--secondary:active {
+  background-color: rgba(255, 90, 31, 0.14);
+  border-color: #FF5A1F;
+  color: #FF5A1F;
+}
+
+/* круглые кнопки в шапке: язык и тема */
+.btn-round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #29292F;
+  border-radius: 50%;
+  background-color: #18181C;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  transition: 0.2s;
+}
+
+.btn-round:hover {
+  background-color: #1E1E23;
+  border-color: #6A6A72;
+}
+
+/* ссылка со стрелкой: «Все проекты», «Заказать» */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FF5A1F;
+  transition: 0.2s;
+}
+
+.link-arrow .icon {
+  transition: 0.2s;
+}
+
+.link-arrow:hover {
+  color: #FF7A47;
+}
+
+.link-arrow:hover .icon {
+  transform: translateX(4px);
+}
+
+/* бейджи */
+.tag {
+  display: inline-flex;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.tag--accent {
+  background-color: rgba(255, 90, 31, 0.14);
+  color: #FF5A1F;
+}
+
+.tag--success {
+  background-color: rgba(61, 220, 132, 0.12);
+  color: #3DDC84;
+}
+
+/* ======================= ШАПКА ======================= */
+.header {
+  position: sticky; /* шапка прилипает к верху при прокрутке */
+  top: 0;
+  z-index: 10;
+  background-color: rgba(11, 11, 13, 0.76);
+  border-bottom: 1px solid #202024;
+  backdrop-filter: blur(12px);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* между логотипом, меню и кнопками: 64 px на широком экране,
+     на телефоне сжимается до 8 px, чтобы логотип и меню стояли в одну строку */
+  column-gap: clamp(8px, 10vw - 28px, 64px);
+  row-gap: 12px;
+  /* сверху и снизу: на 1920 отступов нет (шапка ровно 80 px),
+     на узком экране — до 16 px. Боковые поля даёт .container */
+  padding-top: clamp(0px, 110px - 10vw, 16px);
+  padding-bottom: clamp(0px, 110px - 10vw, 16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 3vw - 3px, 16px);
+  flex: none;
+}
+
+/* на телефоне знак и название немного уменьшаются (54 → 40 px и 24 → 18 px),
+   чтобы логотип помещался в одну строку с меню */
+.logo__mark {
+  width: clamp(40px, 8vw + 10px, 54px);
+}
+
+.logo .logo__name {
+  font-size: clamp(18px, 3.4vw + 5px, 24px);
+}
+
+/* меню забирает свободное место, а пункты прижимает вправо */
+.nav {
+  flex-grow: 1;
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  /* как раньше 24–48 px, но на телефоне промежуток сжимается до 10 px */
+  column-gap: max(10px, min(6vw - 12px, clamp(24px, 2.5vw, 48px)));
+}
+
+.nav__link {
+  display: block;
+  font-size: clamp(13px, 1.6vw + 7.5px, 16px); /* на телефоне текст меню чуть мельче */
+  /* на 1920: 28 + 24 + 26 + 2 (линия) = 80 px, линия ложится на низ шапки;
+     на узком экране отступы уменьшаются до 8 и 6 px */
+  padding-top: clamp(8px, 10vw - 90px, 28px);
+  padding-bottom: clamp(6px, 10vw - 92px, 26px);
+  border-bottom: 2px solid transparent;
+  color: #98979E;
+  transition: 0.2s;
+}
+
+.nav__link:hover {
+  color: #F2F1EE;
+}
+
+.nav__link[aria-current="page"] {
+  color: #F2F1EE;
+  border-bottom-color: #FF5A1F;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto; /* на узком экране кнопки уходят на свою строку и прижимаются вправо */
+}
+
+/* в светлой теме иконка темы поворачивается */
+.theme-toggle .icon {
+  transition: 0.3s;
+}
+
+/* ======================= HERO ======================= */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  /* слева — как у контейнера (280 px на 1920) */
+  padding: 0 0 48px max(24px, (100% - 1360px) / 2);
+}
+
+.hero__content {
+  position: relative; /* чтобы текст был поверх рендера */
+  z-index: 1;
+  flex: 1 1 584px;
+  max-width: 784px;
+  padding-top: clamp(40px, 6.8vw, 131px);
+  padding-right: 24px;
+}
+
+.hero__title {
+  margin-top: 32px;
+}
+
+.hero__lead {
+  max-width: 555px;
+  margin-top: 32px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-top: 64px;
+}
+
+.stat__label {
+  font-size: 14px;
+  color: #98979E;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 59px;
+  color: #6A6A72;
+  transition: 0.2s;
+}
+
+.hero__scroll:hover {
+  color: #F2F1EE;
+}
+
+.hero__media {
+  flex: 1 1 520px;
+  max-width: 1280px;
+  min-width: 0;
+  margin-top: 40px;
+  /* на 1920 рендер заходит под текст на 424 px,
+     к ширине окна 1128 px заход плавно уменьшается до 0 */
+  margin-left: clamp(-424px, 1128px - 100vw, 0px);
+  margin-right: 24px;
+}
+
+.hero__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  /* затухание рендера по краям, затухание — только когда рендер заходит под текст */
+  mask-image:
+    linear-gradient(to right, transparent, #000 clamp(0px, 200vw - 2256px, 50%), #000 80%, transparent),
+    linear-gradient(to bottom, transparent, #000 28%, #000 67%, transparent);
+  mask-composite: intersect;
+}
+
+/* ======================= СЕКЦИИ ======================= */
+.section,
+.section--surface {
+  padding: 80px 0;
+}
+
+.section--tight-top {
+  padding-top: 0;
+}
+
+.section--surface {
+  background-color: #141417;
+  border-top: 1px solid #202024;
+  border-bottom: 1px solid #202024;
+}
+
+/* заголовок секции слева, ссылка справа */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 48px;
+}
+
+.section-head__title {
+  margin-top: 16px;
+}
+
+/* общая карточка: услуги, шаги, клиенты */
+.card {
+  width: 100%;
+  padding: 32px;
+  border: 1px solid #202024;
+  border-radius: 24px;
+  background-color: #18181C;
+  transition: 0.2s;
+}
+
+/* ======================= КАРТОЧКИ ПРОЕКТОВ ======================= */
+/* база 340 px на 1920 помещаются 3 карточки по 440 px, на 768 — 2, на 375 — 1 */
+.projects-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 20px;
+}
+
+.projects-list__item,
+.projects-list__spacer {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.projects-list__item {
+  display: flex;
+}
+
+/* скрытые фильтром карточки */
+.projects-list__item[hidden] {
+  display: none;
+}
+
+/* Пустые «распорки» на странице «Проекты»: последний неполный ряд
+   не растягивается, карточки остаются одной ширины */
+.projects-list__spacer {
+  height: 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* кадр: картинка и слой с бейджем стоят в одну строку,
+   слой сдвинут влево на всю ширину (margin-left: -100%) и лежит поверх картинки */
+.project-card__media {
+  display: flex;
+  aspect-ratio: 440 / 272;
+  border-radius: 24px;
+  background-color: #18181C;
+  overflow: hidden; /* скругляет углы картинки */
+}
+
+.project-card__img {
+  flex: 0 0 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.project-card__overlay {
+  /* z-index — чтобы увеличенная при наведении картинка не закрывала стрелку */
+  position: relative;
+  z-index: 1;
+  flex: 0 0 100%;
+  margin-left: -100%;
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  transition: 0.2s;
+}
+
+.project-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 8px 0 0 auto; /* auto — стрелка всегда справа */
+  border-radius: 50%;
+  background-color: #FF5A1F;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: 0.2s;
+}
+
+.project-card__title {
+  transition: 0.2s;
+}
+
+/* наведение: рамка, стрелка, оранжевый заголовок, лёгкий зум */
+.project-card:hover .project-card__overlay,
+.project-card:focus-visible .project-card__overlay {
+  border-color: #FF5A1F;
+}
+
+.project-card:hover .project-card__arrow,
+.project-card:focus-visible .project-card__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.project-card:hover .project-card__title,
+.project-card:focus-visible .project-card__title {
+  color: #FF5A1F;
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.03);
+}
+
+.project-card:focus-visible {
+  outline: none;
+}
+
+/* ======================= УСЛУГИ И ШАГИ ======================= */
+/* basis 260 px: на 1920 — 4 карточки по 325 px */
+.services-list,
+.steps-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.services-list li,
+.steps-list li {
+  flex: 1 1 260px;
+  display: flex;
+}
+
+.service-card,
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.service-card:hover {
+  background-color: #1E1E23;
+  border-color: #FF5A1F;
+}
+
+.service-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: rgba(255, 90, 31, 0.14);
+}
+
+/* растягивается и прижимает срок, цену и ссылку к низу карточки */
+.service-card__about {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-card__terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.service-card__term-label,
+.service-card__term {
+  display: block;
+}
+
+.service-card__term-label {
+  color: #6A6A72;
+}
+
+.service-card__price {
+  white-space: nowrap;
+}
+
+.service-card__link {
+  align-self: flex-start;
+}
+
+.step-card {
+  min-height: 242px;
+}
+
+.step-card__num {
+  color: #FF5A1F;
+}
+
+.step-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steps__cta {
+  margin-top: 48px;
+}
+
+/* ======================= КЛИЕНТЫ ======================= */
+.clients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.clients-list li {
+  flex: 1 1 340px;
+  display: flex;
+}
+
+.client-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.client-card__author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.client-card__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #29292F;
+  border-radius: 50%;
+  background-color: #1E1E23;
+  color: #98979E;
+}
+
+.client-card__name,
+.client-card__project {
+  display: block;
+  font-size: 14px;
+}
+
+.client-card__name {
+  font-weight: 600;
+}
+
+.client-card__project {
+  color: #FF5A1F;
+}
+
+/* ======================= CTA ======================= */
+.cta {
+  padding-bottom: 80px;
+}
+
+.cta__banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: clamp(24px, 3vw, 48px);
+  border: 1px solid #202024;
+  border-radius: 24px;
+  /* оранжевое свечение из правого нижнего угла */
+  background: radial-gradient(45% 161% at 100% 100%, rgba(255, 90, 31, 0.3), rgba(255, 90, 31, 0)), #141417;
+}
+
+.cta__text {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cta__desc {
+  color: #98979E;
+}
+
+/* ======================= ПОДВАЛ ======================= */
+.footer {
+  padding: 64px 0 32px;
+  background-color: #141417;
+  border-top: 1px solid #202024;
+}
+
+.footer__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 20px;
+  padding-bottom: 48px;
+}
+
+.footer__about {
+  flex: 1 1 320px;
+  max-width: 440px;
+  margin-right: auto; /* отодвигает колонки вправо */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer__col {
+  flex: 0 1 210px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__col-title {
+  color: #6A6A72;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #98979E;
+  transition: 0.2s;
+}
+
+.footer__links a:hover {
+  color: #F2F1EE;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 24px;
+  border-top: 1px solid #202024;
+  font-size: 14px;
+  color: #6A6A72;
+}
+
+/* ======================= СТРАНИЦА «ПРОЕКТЫ» ======================= */
+.page-head {
+  padding: 80px 0 48px;
+}
+
+.page-head__title,
+.page-head__lead {
+  margin-top: 24px;
+}
+
+.page-head__lead {
+  max-width: 670px;
+}
+
+/* фильтры слева, поиск справа */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 48px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 42px;
+  padding: 8px 24px;
+  border: 1px solid #29292F;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #98979E;
+  transition: 0.2s;
+}
+
+.chip:hover {
+  background-color: #1E1E23;
+  border-color: #6A6A72;
+  color: #F2F1EE;
+}
+
+/* выбранный фильтр */
+.chip[aria-pressed="true"] {
+  background-color: #F2F1EE;
+  border-color: #F2F1EE;
+  color: #0B0B0D;
+}
+
+.search {
+  flex: 0 1 325px;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 24px;
+  border: 1px solid #29292F;
+  border-radius: 999px;
+  background-color: #18181C;
+  transition: 0.2s;
+}
+
+.search:focus-within {
+  border-color: #FF5A1F;
+}
+
+.search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.search__input::placeholder {
+  color: #6A6A72;
+}
+
+.projects {
+  padding-bottom: 80px;
+}
+
+.projects__count {
+  margin-bottom: 32px;
+  color: #6A6A72;
+}
+
+.projects__empty {
+  padding: 48px 0;
+  color: #98979E;
+}
+
+
+/* =====================================================
+   СВЕТЛАЯ ТЕМА
+   ===================================================== */
+
+/* фон страницы и основной текст */
+[data-theme="light"] body {
+  background-color: #F4F3F0;
+  color: #141416;
+}
+
+[data-theme="light"] .header {
+  background-color: rgba(244, 243, 240, 0.82);
+  border-bottom-color: #E5E4DE;
+}
+
+/* показываем светлые версии иконок и рендера, прячем тёмные */
+[data-theme="light"] .for-light {
+  display: block;
+}
+
+[data-theme="light"] .for-dark {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon {
+  transform: rotate(180deg);
+}
+
+/* белые плашки */
+[data-theme="light"] .btn--secondary,
+[data-theme="light"] .btn-round,
+[data-theme="light"] .card,
+[data-theme="light"] .project-card__media,
+[data-theme="light"] .section--surface,
+[data-theme="light"] .footer,
+[data-theme="light"] .search {
+  background-color: #FFFFFF;
+}
+
+[data-theme="light"] .client-card__avatar {
+  background-color: #ECEBE7;
+}
+
+[data-theme="light"] .cta__banner {
+  background: radial-gradient(45% 161% at 100% 100%, rgba(255, 90, 31, 0.3), rgba(255, 90, 31, 0)), #FFFFFF;
+}
+
+/* тонкие линии и рамки */
+[data-theme="light"] .section--surface,
+[data-theme="light"] .card,
+[data-theme="light"] .cta__banner,
+[data-theme="light"] .footer,
+[data-theme="light"] .footer__bottom {
+  border-color: #E5E4DE;
+}
+
+/* рамки кнопок, чипсов и поиска */
+[data-theme="light"] .btn--secondary,
+[data-theme="light"] .btn-round,
+[data-theme="light"] .client-card__avatar,
+[data-theme="light"] .chip,
+[data-theme="light"] .search {
+  border-color: #D6D5CF;
+}
+
+/* второстепенный текст */
+[data-theme="light"] .lead,
+[data-theme="light"] .text-s,
+[data-theme="light"] .stat__label,
+[data-theme="light"] .nav__link,
+[data-theme="light"] .client-card__avatar,
+[data-theme="light"] .cta__desc,
+[data-theme="light"] .footer__links a,
+[data-theme="light"] .chip,
+[data-theme="light"] .projects__empty {
+  color: #5C5C64;
+}
+
+/* третьестепенный текст: подписи капсом, плейсхолдер */
+[data-theme="light"] .hero__scroll,
+[data-theme="light"] .service-card__term-label,
+[data-theme="light"] .footer__col-title,
+[data-theme="light"] .footer__bottom,
+[data-theme="light"] .projects__count,
+[data-theme="light"] .search__input::placeholder {
+  color: #8C8C94;
+}
+
+/* оранжевый в светлой теме чуть темнее, чтобы читался на светлом фоне */
+[data-theme="light"] .overline,
+[data-theme="light"] .link-arrow,
+[data-theme="light"] .tag--accent,
+[data-theme="light"] .step-card__num,
+[data-theme="light"] .client-card__project {
+  color: #E8480F;
+}
+
+[data-theme="light"] .btn--primary,
+[data-theme="light"] .project-card__arrow {
+  background-color: #E8480F;
+}
+
+[data-theme="light"] .tag--accent,
+[data-theme="light"] .service-card__icon {
+  background-color: rgba(232, 72, 15, 0.1);
+}
+
+[data-theme="light"] .tag--success {
+  background-color: rgba(31, 157, 87, 0.1);
+  color: #1F9D57;
+}
+
+[data-theme="light"] :focus-visible {
+  outline-color: #E8480F;
+}
+
+/* --- состояния при наведении и нажатии в светлой теме --- */
+[data-theme="light"] .btn--primary:hover {
+  background-color: #FF5A1F;
+}
+
+[data-theme="light"] .btn--primary:active {
+  background-color: #C93D0C;
+}
+
+[data-theme="light"] .btn--secondary:hover,
+[data-theme="light"] .btn-round:hover,
+[data-theme="light"] .chip:hover {
+  background-color: #ECEBE7;
+  border-color: #8C8C94;
+}
+
+[data-theme="light"] .btn--secondary:active {
+  background-color: rgba(232, 72, 15, 0.1);
+  border-color: #E8480F;
+  color: #E8480F;
+}
+
+[data-theme="light"] .link-arrow:hover {
+  color: #FF5A1F;
+}
+
+[data-theme="light"] .nav__link:hover,
+[data-theme="light"] .nav__link[aria-current="page"],
+[data-theme="light"] .hero__scroll:hover,
+[data-theme="light"] .footer__links a:hover,
+[data-theme="light"] .chip:hover {
+  color: #141416;
+}
+
+[data-theme="light"] .nav__link[aria-current="page"] {
+  border-bottom-color: #E8480F;
+}
+
+[data-theme="light"] .project-card:hover .project-card__overlay,
+[data-theme="light"] .project-card:focus-visible .project-card__overlay,
+[data-theme="light"] .search:focus-within {
+  border-color: #E8480F;
+}
+
+[data-theme="light"] .project-card:hover .project-card__title,
+[data-theme="light"] .project-card:focus-visible .project-card__title {
+  color: #E8480F;
+}
+
+[data-theme="light"] .service-card:hover {
+  background-color: #ECEBE7;
+  border-color: #E8480F;
+}
+
+[data-theme="light"] .chip[aria-pressed="true"] {
+  background-color: #141416;
+  border-color: #141416;
+  color: #F4F3F0;
+}

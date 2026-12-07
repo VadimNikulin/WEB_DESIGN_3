@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Казанский собор на левитирующей платформе – NIKLIKS</title>
+  <meta name="description" content="Карточка проекта NIKLIKS: Казанский собор на левитирующей платформе. Галерея кадров, этапы работы, софт и результат.">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('nikliks-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <!-- пр 7: бутстрап, общие стили сайта и стили страницы -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/project.css">
+  <!-- пр 8: лайтбокс -->
+  <link rel="stylesheet" href="css/lightbox.css">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Шапка на navbar бутстрапа, на узком экране меню уходит в бургер -->
+  <header class="header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand logo" href="index.html" aria-label="NIKLIKS — на главную">
+          <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+          <span class="logo__name">NIKLIKS</span>
+        </a>
+
+        <!-- кнопки справа (на телефоне рядом с бургером) -->
+        <div class="header-actions d-flex align-items-center gap-3 ms-auto ms-lg-5 order-lg-last">
+          <button class="btn-round" type="button" aria-label="Язык: русский">RU</button>
+          <button class="btn-round theme-toggle" type="button" aria-label="Переключить тему" data-theme-toggle>
+            <img class="icon for-dark" src="icons/theme-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/theme-light.svg" width="24" height="24" alt="">
+          </button>
+          <a class="btn btn-accent btn--m d-none d-lg-inline-flex" href="brief.html">Обсудить проект</a>
+        </div>
+
+        <button class="navbar-toggler btn-round ms-3" type="button" data-bs-toggle="collapse" data-bs-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Открыть меню">
+          <img class="icon icon-menu for-dark" src="icons/menu-dark.svg" width="24" height="24" alt=""><img class="icon icon-menu for-light" src="icons/menu-light.svg" width="24" height="24" alt="">
+          <img class="icon icon-close for-dark" src="icons/close-dark.svg" width="24" height="24" alt=""><img class="icon icon-close for-light" src="icons/close-light.svg" width="24" height="24" alt="">
+        </button>
+
+        <div class="collapse navbar-collapse align-self-lg-stretch" id="main-menu">
+          <ul class="navbar-nav ms-auto me-lg-3 gap-lg-5 align-self-lg-stretch">
+            <li class="nav-item d-lg-flex"><a class="nav-link nav__link" href="projects.html" aria-current="page">Проекты</a></li>
+            <li class="nav-item d-lg-flex"><a class="nav-link nav__link" href="index.html#services">Услуги и цены</a></li>
+            <li class="nav-item d-lg-flex"><a class="nav-link nav__link" href="https://nikliks.ru/about/">Обо мне</a></li>
+          </ul>
+          <!-- на телефоне кнопка внутри меню -->
+          <a class="btn btn-accent w-100 d-lg-none mt-2 mb-4" href="brief.html">Обсудить проект</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Заголовок проекта -->
+    <section class="project-head" aria-labelledby="project-title">
+      <div class="container">
+        <nav aria-label="Путь по сайту">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+            <li class="breadcrumb-item"><a href="projects.html">Проекты</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Казанский собор на левитирующей платформе</li>
+          </ol>
+        </nav>
+
+        <h1 class="project-head__title title-xl" id="project-title">Казанский собор на левитирующей платформе</h1>
+
+        <ul class="project-head__tags d-flex flex-wrap gap-2 list-unstyled mb-0" aria-label="Теги проекта">
+          <li class="tag tag--neutral">Личный проект</li>
+          <li class="tag tag--neutral">Модели</li>
+          <li class="tag tag--neutral">Анимация</li>
+          <li class="tag tag--neutral">VFX</li>
+          <li class="tag tag--neutral">2026</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Галерея (без скрипта кадры просто ссылки на картинки) -->
+    <section class="gallery" aria-label="Галерея кадров" data-gallery>
+      <div class="container">
+        <div class="gallery__main position-relative">
+          <a class="gallery__main-link d-block" href="images/kazan/kazan-render.webp" data-gallery-main>
+            <img class="gallery__main-img w-100" src="images/kazan/kazan-render.webp" width="1920" height="1080" alt="Казанский собор на левитирующей платформе: финальный рендер" fetchpriority="high" data-gallery-main-img>
+          </a>
+          <button class="btn-round gallery__expand position-absolute top-0 end-0 m-3" type="button" aria-label="Открыть кадр на весь экран" data-gallery-expand hidden>
+            <img class="icon for-dark" src="icons/expand-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/expand-light.svg" width="24" height="24" alt="">
+          </button>
+          <p class="frame-label position-absolute bottom-0 start-0 m-3 mb-3" data-gallery-label>Кадр 1 из 6 / финальный рендер</p>
+        </div>
+
+        <!-- лента кадров: 3 в ряд, с md 6 -->
+        <ul class="gallery__thumbs row row-cols-3 row-cols-md-6 g-20 list-unstyled mb-0">
+          <li class="col"><a class="thumb is-active" href="images/kazan/kazan-render.webp" data-gallery-item data-caption="финальный рендер" aria-current="true" aria-label="Кадр 1 из 6: финальный рендер"><img class="w-100" src="images/kazan/kazan-render-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+          <li class="col"><a class="thumb" href="images/kazan/kazan-takeoff.webp" data-gallery-item data-caption="взлёт" aria-label="Кадр 2 из 6: взлёт"><img class="w-100" src="images/kazan/kazan-takeoff-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+          <li class="col"><a class="thumb" href="images/kazan/kazan-bottom.webp" data-gallery-item data-caption="вид снизу" aria-label="Кадр 3 из 6: вид снизу"><img class="w-100" src="images/kazan/kazan-bottom-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+          <li class="col"><a class="thumb" href="images/kazan/kazan-wire-1.webp" data-gallery-item data-caption="сетка" aria-label="Кадр 4 из 6: сетка"><img class="w-100" src="images/kazan/kazan-wire-1-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+          <li class="col"><a class="thumb" href="images/kazan/kazan-wire-2.webp" data-gallery-item data-caption="сетка" aria-label="Кадр 5 из 6: сетка"><img class="w-100" src="images/kazan/kazan-wire-2-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+          <li class="col"><a class="thumb" href="images/kazan/kazan-wire-3.webp" data-gallery-item data-caption="сетка" aria-label="Кадр 6 из 6: сетка"><img class="w-100" src="images/kazan/kazan-wire-3-thumb.webp" width="640" height="360" alt="" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Задача и решение -->
+    <section class="brief-text" aria-label="Задача и решение">
+      <div class="container">
+        <div class="row gx-20 gy-5">
+          <div class="col-12 col-md-6">
+            <h2 class="overline">Задача</h2>
+            <p class="text-l">Казанский собор – один из красивейших соборов Петербурга. Я хотел объединить классическую архитектуру с футуристической идеей и заставить его парить над землёй.</p>
+          </div>
+          <div class="col-12 col-md-6">
+            <h2 class="overline">Решение</h2>
+            <p class="text-l">Детальная 3D-модель, реальные текстуры, отснятые с самого собора, анимация взлёта, сложный трекинг и реалистичные визуальные эффекты.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Пайплайн, колонки 1 / 2 / 4 -->
+    <section class="section--surface pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <div class="pipeline__head">
+          <p class="overline">Пайплайн</p>
+          <h2 class="section-head__title title-l" id="pipeline-title">Как сделан проект: четыре этапа</h2>
+          <p class="pipeline__lead">От сетки до финального кадра. На каждом этапе – что именно сделано, в чём и как это выглядит.</p>
+        </div>
+
+        <ol class="row gx-20 gy-5 list-unstyled mb-0">
+          <li class="col-12 col-md-6 col-xl-3">
+            <article class="stage">
+              <div class="stage__step">
+                <span class="stage__badge">Этап 01</span>
+                <span class="stage__line" aria-hidden="true"></span>
+                <img class="icon for-dark" src="icons/step-arrow-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/step-arrow-light.svg" width="16" height="16" alt="">
+              </div>
+              <a class="stage__frame position-relative" href="images/kazan/kazan-wire-1.webp" data-gallery-open="3" aria-label="Открыть кадр: сетка модели">
+                <img class="w-100" src="images/kazan/kazan-wire-1-thumb.webp" width="640" height="360" alt="Полигональная сетка собора и платформы" loading="lazy">
+                <span class="frame-label position-absolute bottom-0 start-0 m-3">Сетка модели</span>
+              </a>
+              <h3 class="title-m">Моделинг</h3>
+              <p class="text-s">Собрал hard-surface геометрию собора и платформы. На кадре – полигональная сетка модели.</p>
+              <p class="stage__soft"><span>Софт</span> <span class="tag tag--neutral">Blender</span></p>
+            </article>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <article class="stage">
+              <div class="stage__step">
+                <span class="stage__badge">Этап 02</span>
+                <span class="stage__line" aria-hidden="true"></span>
+                <img class="icon for-dark" src="icons/step-arrow-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/step-arrow-light.svg" width="16" height="16" alt="">
+              </div>
+              <a class="stage__frame position-relative" href="images/kazan/kazan-bottom.webp" data-gallery-open="2" aria-label="Открыть кадр: материалы, вид снизу">
+                <img class="w-100" src="images/kazan/kazan-bottom-thumb.webp" width="640" height="360" alt="Платформа и двигатели, вид снизу" loading="lazy">
+                <span class="frame-label position-absolute bottom-0 start-0 m-3">Материалы, вид снизу</span>
+              </a>
+              <h3 class="title-m">Материалы и текстуры</h3>
+              <p class="text-s">Текстуры фасада снял с самого собора и собрал из них материалы. На кадре – платформа и двигатели снизу.</p>
+              <p class="stage__soft"><span>Софт</span> <span class="tag tag--neutral">Substance Painter</span></p>
+            </article>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <article class="stage">
+              <div class="stage__step">
+                <span class="stage__badge">Этап 03</span>
+                <span class="stage__line" aria-hidden="true"></span>
+                <img class="icon for-dark" src="icons/step-arrow-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/step-arrow-light.svg" width="16" height="16" alt="">
+              </div>
+              <a class="stage__frame position-relative" href="images/kazan/kazan-takeoff.webp" data-gallery-open="1" aria-label="Открыть кадр: взлёт">
+                <img class="w-100" src="images/kazan/kazan-takeoff-thumb.webp" width="640" height="360" alt="Собор взлетает в дыму" loading="lazy">
+                <span class="frame-label position-absolute bottom-0 start-0 m-3">Взлёт: дым и свет</span>
+              </a>
+              <h3 class="title-m">Анимация и VFX</h3>
+              <p class="text-s">Анимация взлёта, дым и свечение двигателей. Модель посажена в съёмку через трекинг.</p>
+              <p class="stage__soft"><span>Софт</span> <span class="tag tag--neutral">Blender</span></p>
+            </article>
+          </li>
+          <li class="col-12 col-md-6 col-xl-3">
+            <article class="stage">
+              <div class="stage__step">
+                <span class="stage__badge">Этап 04</span>
+                <span class="stage__line" aria-hidden="true"></span>
+                <img class="icon for-dark" src="icons/check-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/check-light.svg" width="16" height="16" alt="">
+              </div>
+              <a class="stage__frame position-relative" href="images/kazan/kazan-render.webp" data-gallery-open="0" aria-label="Открыть кадр: финальный рендер">
+                <img class="w-100" src="images/kazan/kazan-render-thumb.webp" width="640" height="360" alt="Финальный рендер собора над городом" loading="lazy">
+                <span class="frame-label position-absolute bottom-0 start-0 m-3">Финальный кадр</span>
+              </a>
+              <h3 class="title-m">Финальный рендер</h3>
+              <p class="text-s">Рендер кадров и ролика, затем цветокоррекция. На кадре – тот же ракурс, что на сетке в этапе 01.</p>
+              <p class="stage__soft"><span>Софт</span> <span class="tag tag--neutral">Photoshop</span></p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Факты, колонки 1 / 2 / 4 -->
+    <section class="facts" aria-label="Коротко о проекте">
+      <div class="container">
+        <ul class="row g-20 list-unstyled mb-0">
+          <li class="col-12 col-sm-6 col-xl-3 d-flex">
+            <div class="fact">
+              <p class="fact__label">Софт</p>
+              <p class="fact__value">Blender, Substance Painter, Photoshop</p>
+            </div>
+          </li>
+          <li class="col-12 col-sm-6 col-xl-3 d-flex">
+            <div class="fact">
+              <p class="fact__label">Год</p>
+              <p class="fact__value">2026</p>
+            </div>
+          </li>
+          <li class="col-12 col-sm-6 col-xl-3 d-flex">
+            <div class="fact">
+              <p class="fact__label">Тип</p>
+              <p class="fact__value">Личный проект</p>
+            </div>
+          </li>
+          <li class="col-12 col-sm-6 col-xl-3 d-flex">
+            <div class="fact">
+              <p class="fact__label">Результат</p>
+              <p class="fact__value">Рендеры, сетки и ролик со взлётом</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__banner d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between">
+          <div class="cta__text">
+            <h2 class="title-l" id="cta-title">Хотите похожий проект?</h2>
+            <p class="cta__desc">Услуга «Sci-fi концепты и ассеты» подставится в бриф автоматически.</p>
+          </div>
+          <a class="btn btn-accent" href="brief.html?service=scifi">Хочу похожее
+            <img class="icon" src="icons/arrow-right-ink.svg" width="24" height="24" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Другие проекты, колонки 1 / 2 / 3 -->
+    <section class="section section--tight-top" aria-labelledby="more-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="overline">Ещё работы</p>
+            <h2 class="section-head__title title-l" id="more-title">Другие проекты</h2>
+          </div>
+          <a class="link-arrow" href="projects.html">Все проекты <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+        </div>
+
+        <ul class="row gx-20 gy-5 list-unstyled mb-0">
+          <li class="col-12 col-md-6 col-xl-4 d-flex">
+            <a class="project-card" href="https://nikliks.ru/work/svyatogor-1k25/">
+              <div class="project-card__media">
+                <img class="project-card__img" src="images/project-svyatogor.webp" width="960" height="528" alt="Лазерный комплекс 1К25 «Святогор»" loading="lazy" decoding="async">
+                <div class="project-card__overlay">
+                  <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title title-m">1К25 «Святогор»</h3>
+                <p class="text-s">Личный / модели, анимация / 2024</p>
+              </div>
+            </a>
+          </li>
+          <li class="col-12 col-md-6 col-xl-4 d-flex">
+            <a class="project-card" href="https://nikliks.ru/work/train-nomernoy/">
+              <div class="project-card__media">
+                <img class="project-card__img" src="images/project-train.webp" width="960" height="540" alt="Вагон метро 81-717 в тоннеле" loading="lazy" decoding="async">
+                <div class="project-card__overlay">
+                  <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title title-m">Поезд «Номерной» 81-717/714</h3>
+                <p class="text-s">Личный / модели, анимация / 2025</p>
+              </div>
+            </a>
+          </li>
+          <li class="col-12 col-md-6 col-xl-4 d-flex">
+            <a class="project-card" href="https://nikliks.ru/work/bmw-x6m-e71/">
+              <div class="project-card__media">
+                <img class="project-card__img" src="images/project-bmw.webp" width="960" height="540" alt="Красный BMW X6M E71 в дыму" loading="lazy" decoding="async">
+                <div class="project-card__overlay">
+                  <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title title-m">BMW X6M E71</h3>
+                <p class="text-s">Личный / модели, анимация / 2024</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал тоже на сетке бутстрапа -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gx-20 gy-5 pb-5">
+        <div class="col-12 col-lg-5">
+          <div class="footer__about">
+            <a class="logo" href="index.html" aria-label="NIKLIKS — на главную">
+              <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+              <span class="logo__name">NIKLIKS</span>
+            </a>
+            <p class="text-s">3D Generalist / Hard-Surface Artist. Промышленная и sci-fi визуализация: от&nbsp;digital twin реальной техники до концептов для игр и каталогов.</p>
+            <span class="tag tag--success">Свободен для заказа</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="row gx-20 gy-5">
+            <nav class="col-12 col-sm-4" aria-labelledby="footer-sections">
+              <div class="footer__col">
+                <h2 class="footer__col-title" id="footer-sections">Разделы</h2>
+                <ul class="footer__links">
+                  <li><a href="projects.html">Проекты</a></li>
+                  <li><a href="index.html#services">Услуги и цены</a></li>
+                  <li><a href="https://nikliks.ru/about/">Обо мне</a></li>
+                  <li><a href="brief.html">Бриф</a></li>
+                </ul>
+              </div>
+            </nav>
+
+            <div class="col-12 col-sm-4">
+              <div class="footer__col">
+                <h2 class="footer__col-title">Контакты</h2>
+                <ul class="footer__links">
+                  <li><a href="https://t.me/nikliks_off"><img class="icon for-dark" src="icons/telegram-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/telegram-light.svg" width="16" height="16" alt="">Telegram</a></li>
+                  <li><a href="mailto:nikliks-off@yandex.com"><img class="icon for-dark" src="icons/mail-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/mail-light.svg" width="16" height="16" alt="">Почта</a></li>
+                  <li><a href="tel:+71234567890"><img class="icon for-dark" src="icons/phone-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/phone-light.svg" width="16" height="16" alt="">+7 (123) 456-78-90</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <div class="footer__col">
+                <h2 class="footer__col-title">Документы</h2>
+                <ul class="footer__links">
+                  <li><a href="https://nikliks.ru/privacy-policy/">Политика конфиденциальности</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 NIKLIKS / Вадим Никулин</p>
+        <p>Учебный проект WEB-DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- js бутстрапа (нужен для бургера) -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <!-- тема -->
+  <script src="js/main.js"></script>
+  <!-- пр 8: галерея и лайтбокс -->
+  <script src="js/lightbox.js"></script>
+</body>
+</html>

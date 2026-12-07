@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты – NIKLIKS</title>
+  <meta name="description" content="Личные и коммерческие 3D-работы NIKLIKS: модели, анимация, VFX, CAD.">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('nikliks-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="NIKLIKS — на главную">
+        <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+        <span class="logo__name">NIKLIKS</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="projects.html" aria-current="page">Проекты</a></li>
+          <li><a class="nav__link" href="index.html#services">Услуги и цены</a></li>
+          <li><a class="nav__link" href="https://nikliks.ru/about/">Обо мне</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn-round" type="button" aria-label="Язык: русский">RU</button>
+        <button class="btn-round theme-toggle" type="button" aria-label="Переключить тему" data-theme-toggle>
+          <img class="icon for-dark" src="icons/theme-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/theme-light.svg" width="24" height="24" alt="">
+        </button>
+        <a class="btn btn--primary btn--m" href="brief.html">Обсудить проект</a>
+      </div>
+    </div>
+  </header>
+
+  
+  <main>
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <p class="overline">Портфолио</p>
+        <h1 class="page-head__title title-xl" id="page-title">Проекты</h1>
+        <p class="page-head__lead lead">Личные и коммерческие работы. Фильтруйте по типу или ищите по названию и&nbsp;софту.</p>
+
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Тип работ">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-filter="models" aria-pressed="false">Модели</button>
+            <button class="chip" type="button" data-filter="animation" aria-pressed="false">Анимация</button>
+            <button class="chip" type="button" data-filter="vfx" aria-pressed="false">VFX</button>
+            <button class="chip" type="button" data-filter="motion" aria-pressed="false">Моушн</button>
+            <button class="chip" type="button" data-filter="cad" aria-pressed="false">CAD</button>
+          </div>
+          <label class="search">
+            <img class="icon for-dark" src="icons/search-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/search-light.svg" width="16" height="16" alt="">
+            <span class="visually-hidden">Поиск по проектам</span>
+            <input class="search__input" type="search" placeholder="Поиск по названию и софту" autocomplete="off" data-search>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" aria-label="Список проектов">
+      <div class="container">
+        <p class="projects__count" aria-live="polite" data-count>7 проектов</p>
+        <ul class="projects-list" data-projects>
+        <li class="projects-list__item" data-types="models animation vfx" data-search="казанский собор на левитирующей платформе личный / модели, анимация, vfx / 2026 blender, substance painter, photoshop">
+          <a class="project-card" href="project.html">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-kazan.webp" width="960" height="540" alt="Казанский собор на парящей платформе с белыми опорами" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">Казанский собор на левитирующей платформе</h2>
+              <p class="text-s">Личный / модели, анимация, VFX / 2026</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models cad" data-search="кейсы для wassma коммерческий / модели, cad / 2025 blender, substance painter, photoshop">
+          <a class="project-card" href="https://nikliks.ru/work/wassma-cases/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-wassma.webp" width="960" height="834" alt="Промышленный кейс WASSMA в разрезе" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+              <span class="tag tag--accent">Коммерческий</span>
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">Кейсы для WASSMA</h2>
+              <p class="text-s">Коммерческий / модели, CAD / 2025</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models animation" data-search="стрит-арт лавка сетка × студия pushkeen коммерческий / модели, анимация / 2026 blender, substance painter, photoshop, sony vegas pro, after effects">
+          <a class="project-card" href="https://nikliks.ru/work/pushkeen-setka/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-setka.webp" width="960" height="540" alt="Стрит-арт лавка СЕТКА — угловой павильон днём" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+              <span class="tag tag--accent">Коммерческий</span>
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">Стрит-арт лавка СЕТКА × студия PushKeen</h2>
+              <p class="text-s">Коммерческий / модели, анимация / 2026</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models animation" data-search="поезд «номерной» 81-717/714 личный / модели, анимация / 2025 blender, substance painter">
+          <a class="project-card" href="https://nikliks.ru/work/train-nomernoy/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-train.webp" width="960" height="540" alt="Вагон метро 81-717 в тоннеле" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">Поезд «Номерной» 81-717/714</h2>
+              <p class="text-s">Личный / модели, анимация / 2025</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models animation" data-search="1к25 «святогор» личный / модели, анимация / 2024 blender">
+          <a class="project-card" href="https://nikliks.ru/work/svyatogor-1k25/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-svyatogor.webp" width="960" height="528" alt="Лазерный комплекс 1К25 «Святогор»" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">1К25 «Святогор»</h2>
+              <p class="text-s">Личный / модели, анимация / 2024</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models animation" data-search="игровой пк личный / модели, анимация / 2024 blender, substance painter, photoshop">
+          <a class="project-card" href="https://nikliks.ru/work/game-pc/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-pc.webp" width="960" height="540" alt="Игровой компьютер с подсветкой и стеклянной боковой панелью" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">Игровой ПК</h2>
+              <p class="text-s">Личный / модели, анимация / 2024</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item" data-types="models animation" data-search="bmw x6m e71 личный / модели, анимация / 2024 blender, substance painter, photoshop, unity">
+          <a class="project-card" href="https://nikliks.ru/work/bmw-x6m-e71/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-bmw.webp" width="960" height="540" alt="Красный BMW X6M E71 в дыму" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h2 class="project-card__title title-m">BMW X6M E71</h2>
+              <p class="text-s">Личный / модели, анимация / 2024</p>
+            </div>
+          </a>
+        </li>
+        </ul>
+        <div class="empty" data-empty hidden>
+          <h2 class="empty__title title-m" data-empty-title>Ничего не найдено</h2>
+          <p class="empty__text">Но такую задачу я возьму. Опишите её в брифе – отвечу с оценкой.</p>
+          <div class="empty__actions">
+            <a class="btn btn--primary btn--m" href="brief.html">Заполнить бриф</a>
+            <button class="btn btn--secondary btn--m" type="button" data-reset>Показать все проекты</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__banner">
+          <div class="cta__text">
+            <h2 class="title-l" id="cta-title">Не нашли похожий проект?</h2>
+            <p class="cta__desc">Опишите задачу – предложу решение и оценку стоимости.</p>
+          </div>
+          <a class="btn btn--primary" href="brief.html">Заполнить бриф <img class="icon" src="icons/arrow-right-ink.svg" width="24" height="24" alt=""></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__about">
+          <a class="logo" href="index.html" aria-label="NIKLIKS — на главную">
+            <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+            <span class="logo__name">NIKLIKS</span>
+          </a>
+          <p class="text-s">3D Generalist / Hard-Surface Artist. Промышленная и sci-fi визуализация: от&nbsp;digital twin реальной техники до концептов для игр и каталогов.</p>
+          <span class="tag tag--success">Свободен для заказа</span>
+        </div>
+
+        <div class="footer__nav">
+        <nav class="footer__col" aria-labelledby="footer-sections">
+          <h2 class="footer__col-title" id="footer-sections">Разделы</h2>
+          <ul class="footer__links">
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="index.html#services">Услуги и цены</a></li>
+            <li><a href="https://nikliks.ru/about/">Обо мне</a></li>
+            <li><a href="brief.html">Бриф</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__col-title">Контакты</h2>
+          <ul class="footer__links">
+            <li><a href="https://t.me/nikliks_off"><img class="icon for-dark" src="icons/telegram-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/telegram-light.svg" width="16" height="16" alt="">Telegram</a></li>
+            <li><a href="mailto:nikliks-off@yandex.com"><img class="icon for-dark" src="icons/mail-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/mail-light.svg" width="16" height="16" alt="">Почта</a></li>
+            <li><a href="tel:+71234567890"><img class="icon for-dark" src="icons/phone-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/phone-light.svg" width="16" height="16" alt="">+7 (123) 456-78-90</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__col-title">Документы</h2>
+          <ul class="footer__links">
+            <li><a href="https://nikliks.ru/privacy-policy/">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 NIKLIKS / Вадим Никулин</p>
+        <p>Учебный проект WEB-DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/main.js"></script>
+</body>
+</html>

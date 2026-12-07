@@ -1,0 +1,359 @@
+/* =====================================================
+   ГРИДЫ пр 7 на бутстрапе, тут только внешний вид (общее в style.css) */
+
+/* отступ 20 как в макете, у бутстрапа такого нет */
+.g-20 {
+  --bs-gutter-x: 20px;
+  --bs-gutter-y: 20px;
+}
+
+.gx-20 {
+  --bs-gutter-x: 20px;
+}
+
+/* оранжевая кнопка через переменные бутстрапа, иначе ломается нажатие */
+.btn-accent {
+  --bs-btn-color: #0B0B0D;
+  --bs-btn-bg: #FF5A1F;
+  --bs-btn-border-color: #FF5A1F;
+  --bs-btn-hover-color: #0B0B0D;
+  --bs-btn-hover-bg: #FF7A47;
+  --bs-btn-hover-border-color: #FF7A47;
+  --bs-btn-active-color: #0B0B0D;
+  --bs-btn-active-bg: #E04A14;
+  --bs-btn-active-border-color: #E04A14;
+  --bs-btn-focus-shadow-rgb: 255, 90, 31;
+  background-color: #FF5A1F;
+  color: #0B0B0D;
+}
+
+.btn-accent:hover {
+  box-shadow: 0 8px 32px rgba(255, 90, 31, 0.5);
+}
+
+/* Шапка */
+.header .navbar {
+  --bs-navbar-nav-link-padding-x: 0;
+  padding: 0;
+  min-height: 80px;
+}
+
+.header .navbar-brand {
+  margin-right: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.header .navbar-nav {
+  --bs-nav-link-color: #98979E;
+  --bs-nav-link-hover-color: #F2F1EE;
+  --bs-navbar-active-color: #F2F1EE;
+}
+
+.header .nav__link {
+  font-size: 16px;
+}
+
+/* пункт меню на всю высоту шапки, линия снизу */
+.header .nav-item .nav__link {
+  display: flex;
+  align-items: center;
+}
+
+/* бургер меняется на крестик */
+.navbar-toggler[aria-expanded="false"] .icon-close,
+.navbar-toggler[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.header .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.header .navbar-toggler:focus-visible {
+  outline: 2px solid #FF5A1F;
+  outline-offset: 3px;
+}
+
+/* Заголовок проекта */
+.project-head {
+  padding: 48px 0;
+}
+
+.breadcrumb {
+  --bs-breadcrumb-divider-color: #6A6A72;
+  --bs-breadcrumb-item-active-color: #F2F1EE;
+  --bs-breadcrumb-margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.breadcrumb-item a {
+  color: #98979E;
+  transition: 0.2s;
+}
+
+.breadcrumb-item a:hover {
+  color: #F2F1EE;
+}
+
+.project-head__title {
+  max-width: 1130px;
+  margin-bottom: 24px;
+}
+
+/* серые теги */
+.tag--neutral {
+  background-color: #1E1E23;
+  color: #98979E;
+}
+
+/* подпись поверх кадра */
+.frame-label {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: rgba(11, 11, 13, 0.76);
+  color: #F2F1EE;
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Галерея */
+.gallery {
+  padding-bottom: 80px;
+}
+
+.gallery__main {
+  margin-bottom: 24px;
+  border-radius: 24px;
+  background-color: #18181C;
+  overflow: hidden;
+}
+
+.gallery__main-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: opacity 0.25s;
+}
+
+.thumb {
+  display: block;
+  border: 1px solid #202024;
+  border-radius: 16px;
+  background-color: #18181C;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.thumb img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: 0.2s;
+}
+
+.thumb:hover img,
+.thumb.is-active img {
+  opacity: 1;
+}
+
+.thumb.is-active {
+  border-color: #FF5A1F;
+}
+
+/* Задача и решение */
+.brief-text {
+  padding-bottom: 80px;
+}
+
+.brief-text .overline {
+  margin-bottom: 16px;
+}
+
+.text-l {
+  max-width: 622px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+/* Пайплайн */
+.pipeline__head {
+  margin-bottom: 48px;
+}
+
+.pipeline__lead {
+  max-width: 670px;
+  margin-top: 16px;
+  color: #98979E;
+}
+
+/* карточка этапа на всю высоту, софт прижал к низу */
+.stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.stage .title-m {
+  margin-bottom: 8px;
+}
+
+.stage__step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stage__badge {
+  flex: none;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 90, 31, 0.4);
+  border-radius: 999px;
+  background-color: rgba(255, 90, 31, 0.14);
+  color: #FF5A1F;
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stage__line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #29292F;
+}
+
+.stage__frame {
+  display: block;
+  margin-bottom: 24px;
+  border: 1px solid #202024;
+  border-radius: 24px;
+  background-color: #18181C;
+  overflow: hidden;
+}
+
+.stage__frame img {
+  aspect-ratio: 325 / 208;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.stage__frame:hover img {
+  transform: scale(1.03);
+}
+
+.stage__soft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: #6A6A72;
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Факты */
+.facts {
+  padding: 80px 0;
+}
+
+.fact {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid #202024;
+  border-radius: 16px;
+  background-color: #18181C;
+}
+
+.fact__label {
+  margin-bottom: 8px;
+  color: #6A6A72;
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Подвал */
+.footer__about {
+  max-width: 440px;
+}
+
+
+/* светлая тема */
+[data-theme="light"] .btn-accent {
+  --bs-btn-bg: #E8480F;
+  --bs-btn-border-color: #E8480F;
+  --bs-btn-hover-bg: #FF5A1F;
+  --bs-btn-hover-border-color: #FF5A1F;
+  --bs-btn-active-bg: #C93D0C;
+  --bs-btn-active-border-color: #C93D0C;
+  background-color: #E8480F;
+}
+
+[data-theme="light"] .header .navbar-nav {
+  --bs-nav-link-color: #5C5C64;
+  --bs-nav-link-hover-color: #141416;
+  --bs-navbar-active-color: #141416;
+}
+
+[data-theme="light"] .breadcrumb {
+  --bs-breadcrumb-divider-color: #8C8C94;
+  --bs-breadcrumb-item-active-color: #141416;
+}
+
+[data-theme="light"] .breadcrumb-item a,
+[data-theme="light"] .pipeline__lead,
+[data-theme="light"] .tag--neutral {
+  color: #5C5C64;
+}
+
+[data-theme="light"] .breadcrumb-item a:hover {
+  color: #141416;
+}
+
+[data-theme="light"] .tag--neutral {
+  background-color: #ECEBE7;
+}
+
+[data-theme="light"] .gallery__main,
+[data-theme="light"] .thumb,
+[data-theme="light"] .stage__frame,
+[data-theme="light"] .fact {
+  background-color: #FFFFFF;
+  border-color: #E5E4DE;
+}
+
+[data-theme="light"] .thumb.is-active {
+  border-color: #E8480F;
+}
+
+[data-theme="light"] .stage__badge {
+  border-color: rgba(232, 72, 15, 0.4);
+  background-color: rgba(232, 72, 15, 0.1);
+  color: #E8480F;
+}
+
+[data-theme="light"] .stage__line {
+  background-color: #D6D5CF;
+}
+
+[data-theme="light"] .stage__soft,
+[data-theme="light"] .fact__label {
+  color: #8C8C94;
+}

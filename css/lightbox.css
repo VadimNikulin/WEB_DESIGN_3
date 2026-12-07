@@ -1,0 +1,127 @@
+/* =====================================================
+   ЛАЙТБОКС пр 8 (фон всегда тёмный, как в макете)
+  Код создала ИИшка для корректной работы JS (Gemini) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1080; /* выше шапки */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(5, 5, 7, 0.76);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+/* кадр не шире 1360 и влезает по высоте экрана */
+.lightbox__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(1360px, 100%, (100vh - 160px) * 16 / 9);
+}
+
+.lightbox__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lightbox__caption {
+  margin: 0;
+  color: #98979E;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.lightbox__frame {
+  position: relative;
+  border-radius: 24px;
+  background-color: #18181C;
+  overflow: hidden;
+}
+
+.lightbox__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  user-select: none;
+  touch-action: pan-y; /* свайп листает кадры */
+  transition: opacity 0.2s;
+}
+
+.lightbox__img.is-changing {
+  opacity: 0.4;
+}
+
+/* круглые кнопки как в UI Kit */
+.lightbox__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #29292F;
+  border-radius: 50%;
+  background-color: #18181C;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lightbox__btn:hover {
+  background-color: #1E1E23;
+  border-color: #6A6A72;
+}
+
+.lightbox__btn:focus-visible {
+  outline: 2px solid #FF5A1F;
+  outline-offset: 3px;
+}
+
+/* стрелки по бокам кадра */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--prev {
+  left: 24px;
+}
+
+.lightbox__nav--next {
+  right: 24px;
+}
+
+.lightbox__hint {
+  margin: 0;
+  color: #6A6A72;
+  font-family: "Blender Pro", "Open Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* лупа на кадрах, которые открываются */
+[data-gallery-main],
+[data-gallery-open] {
+  cursor: zoom-in;
+}
+

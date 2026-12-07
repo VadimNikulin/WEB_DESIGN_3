@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIKLIKS — 3D-визуализация техники</title>
+  <meta name="description" content="Промышленная и sci-fi 3D-визуализация: от digital twin реальной техники до концептов для игр и каталогов.">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('nikliks-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="NIKLIKS — на главную">
+        <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+        <span class="logo__name">NIKLIKS</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="projects.html">Проекты</a></li>
+          <li><a class="nav__link" href="index.html#services">Услуги и цены</a></li>
+          <li><a class="nav__link" href="https://nikliks.ru/about/">Обо мне</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn-round" type="button" aria-label="Язык: русский">RU</button>
+        <button class="btn-round theme-toggle" type="button" aria-label="Переключить тему" data-theme-toggle>
+          <img class="icon for-dark" src="icons/theme-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/theme-light.svg" width="24" height="24" alt="">
+        </button>
+        <a class="btn btn--primary btn--m" href="brief.html">Обсудить проект</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="overline">3D Generalist / Hard-Surface Artist</p>
+        <h1 class="hero__title title-xl" id="hero-title">Инженерно точная<br> 3D-визуализация<br> техники</h1>
+        <p class="hero__lead lead">Промышленная и sci-fi визуализация: от&nbsp;digital twin реальной техники до концептов, готовых для игровых движков и&nbsp;каталогов.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="brief.html">Обсудить проект <img class="icon" src="icons/arrow-right-ink.svg" width="24" height="24" alt=""></a>
+          <a class="btn btn--secondary" href="projects.html">Смотреть работы</a>
+        </div>
+        <ul class="hero__stats">
+          <li><p class="stat__value">4 года</p><p class="stat__label">в 3D-графике</p></li>
+          <li><p class="stat__value">7 проектов</p><p class="stat__label">в портфолио</p></li>
+          <li><p class="stat__value">от 5 дней</p><p class="stat__label">срок работы</p></li>
+        </ul>
+        <a class="hero__scroll" href="#projects"><img class="icon for-dark" src="icons/chevron-down-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/chevron-down-light.svg" width="24" height="24" alt="">Листайте вниз</a>
+      </div>
+      <div class="hero__media">
+        <img class="hero__img hero__img--dark for-dark" src="images/hero-kazan-dark.webp" width="1920" height="1080" alt="Рендер: Казанский собор на левитирующей платформе" fetchpriority="high">
+        <img class="hero__img hero__img--light for-light" src="images/hero-kazan-light.webp" width="1920" height="1080" alt="Рендер: Казанский собор на левитирующей платформе" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="overline">Портфолио</p>
+            <h2 class="section-head__title title-l" id="projects-title">Избранные проекты</h2>
+          </div>
+          <a class="link-arrow" href="projects.html">Все проекты <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+        </div>
+        <ul class="projects-list">
+        <li class="projects-list__item">
+          <a class="project-card" href="project.html">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-kazan.webp" width="960" height="540" alt="Казанский собор на парящей платформе с белыми опорами" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">Казанский собор на левитирующей платформе</h3>
+              <p class="text-s">Личный / модели, анимация, VFX / 2026</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item">
+          <a class="project-card" href="https://nikliks.ru/work/wassma-cases/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-wassma.webp" width="960" height="834" alt="Промышленный кейс WASSMA в разрезе" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+              <span class="tag tag--accent">Коммерческий</span>
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">Кейсы для WASSMA</h3>
+              <p class="text-s">Коммерческий / модели, CAD / 2025</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item">
+          <a class="project-card" href="https://nikliks.ru/work/svyatogor-1k25/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-svyatogor.webp" width="960" height="528" alt="Лазерный комплекс 1К25 «Святогор»" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">1К25 «Святогор»</h3>
+              <p class="text-s">Личный / модели, анимация / 2024</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item">
+          <a class="project-card" href="https://nikliks.ru/work/game-pc/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-pc.webp" width="960" height="540" alt="Игровой компьютер с подсветкой и стеклянной боковой панелью" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">Игровой ПК</h3>
+              <p class="text-s">Личный / модели, анимация / 2024</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item">
+          <a class="project-card" href="https://nikliks.ru/work/pushkeen-setka/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-setka.webp" width="960" height="540" alt="Стрит-арт лавка СЕТКА — угловой павильон днём" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+              <span class="tag tag--accent">Коммерческий</span>
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">Стрит-арт лавка СЕТКА × студия PushKeen</h3>
+              <p class="text-s">Коммерческий / модели, анимация / 2026</p>
+            </div>
+          </a>
+        </li>
+        <li class="projects-list__item">
+          <a class="project-card" href="https://nikliks.ru/work/train-nomernoy/">
+            <div class="project-card__media">
+              <img class="project-card__img" src="images/project-train.webp" width="960" height="540" alt="Вагон метро 81-717 в тоннеле" loading="lazy" decoding="async">
+              <div class="project-card__overlay">
+                <span class="project-card__arrow" aria-hidden="true"><img class="icon" src="icons/arrow-up-right.svg" width="24" height="24" alt=""></span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title title-m">Поезд «Номерной» 81-717/714</h3>
+              <p class="text-s">Личный / модели, анимация / 2025</p>
+            </div>
+          </a>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- УСЛУГИ И ЦЕНЫ -->
+    <section class="section--surface" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="overline">Услуги</p>
+            <h2 class="section-head__title title-l" id="services-title">Услуги и цены</h2>
+          </div>
+          <a class="link-arrow" href="services.html">Подробнее об услугах <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+        </div>
+        <ul class="services-list">
+          <li>
+            <article class="card service-card">
+              <span class="service-card__icon" aria-hidden="true"><img class="icon for-dark" src="icons/cube-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/cube-light.svg" width="24" height="24" alt=""></span>
+              <div class="service-card__about">
+                <h3 class="title-m">Промышленная визуализация</h3>
+                <p class="text-s">Digital twin техники и оборудования для каталога, сайта и выставки</p>
+              </div>
+              <div class="service-card__terms">
+                <p><span class="service-card__term-label">Срок</span><span class="service-card__term">от 7 дней</span></p>
+                <p class="service-card__price">от 25&nbsp;000&nbsp;₽</p>
+              </div>
+              <a class="link-arrow service-card__link" href="brief.html" aria-label="Заказать: Промышленная визуализация">Заказать <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+            </article>
+          </li>
+          <li>
+            <article class="card service-card">
+              <span class="service-card__icon" aria-hidden="true"><img class="icon for-dark" src="icons/layers-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/layers-light.svg" width="24" height="24" alt=""></span>
+              <div class="service-card__about">
+                <h3 class="title-m">Hard-surface моделирование</h3>
+                <p class="text-s">Точные модели по чертежам, CAD и фотографиям</p>
+              </div>
+              <div class="service-card__terms">
+                <p><span class="service-card__term-label">Срок</span><span class="service-card__term">от 5 дней</span></p>
+                <p class="service-card__price">от 15&nbsp;000&nbsp;₽</p>
+              </div>
+              <a class="link-arrow service-card__link" href="brief.html" aria-label="Заказать: Hard-surface моделирование">Заказать <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+            </article>
+          </li>
+          <li>
+            <article class="card service-card">
+              <span class="service-card__icon" aria-hidden="true"><img class="icon for-dark" src="icons/target-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/target-light.svg" width="24" height="24" alt=""></span>
+              <div class="service-card__about">
+                <h3 class="title-m">Sci-fi концепты и ассеты</h3>
+                <p class="text-s">Вымышленная техника и окружение, готовые для игровых движков</p>
+              </div>
+              <div class="service-card__terms">
+                <p><span class="service-card__term-label">Срок</span><span class="service-card__term">от 7 дней</span></p>
+                <p class="service-card__price">от 20&nbsp;000&nbsp;₽</p>
+              </div>
+              <a class="link-arrow service-card__link" href="brief.html" aria-label="Заказать: Sci-fi концепты и ассеты">Заказать <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+            </article>
+          </li>
+          <li>
+            <article class="card service-card">
+              <span class="service-card__icon" aria-hidden="true"><img class="icon for-dark" src="icons/play-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/play-light.svg" width="24" height="24" alt=""></span>
+              <div class="service-card__about">
+                <h3 class="title-m">Анимация и моушн</h3>
+                <p class="text-s">Презентационные ролики, анимация сборки и VFX</p>
+              </div>
+              <div class="service-card__terms">
+                <p><span class="service-card__term-label">Срок</span><span class="service-card__term">от 10 дней</span></p>
+                <p class="service-card__price">от 35&nbsp;000&nbsp;₽</p>
+              </div>
+              <a class="link-arrow service-card__link" href="brief.html" aria-label="Заказать: Анимация и моушн">Заказать <img class="icon for-dark" src="icons/arrow-right-accent-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-accent-light.svg" width="24" height="24" alt=""></a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- КАК ПРОХОДИТ РАБОТА -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="overline">Процесс</p>
+            <h2 class="section-head__title title-l" id="process-title">Как проходит работа</h2>
+          </div>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <article class="card step-card">
+              <p class="step-card__num title-l" aria-hidden="true">01</p>
+              <div class="step-card__body">
+                <h3 class="title-m"><span class="visually-hidden">Шаг 1. </span>Бриф</h3>
+                <p class="text-s">Описываете задачу и прикладываете референсы – это около трёх минут</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card step-card">
+              <p class="step-card__num title-l" aria-hidden="true">02</p>
+              <div class="step-card__body">
+                <h3 class="title-m"><span class="visually-hidden">Шаг 2. </span>Оценка и договор</h3>
+                <p class="text-s">Называю точную стоимость и срок, фиксируем их в договоре</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card step-card">
+              <p class="step-card__num title-l" aria-hidden="true">03</p>
+              <div class="step-card__body">
+                <h3 class="title-m"><span class="visually-hidden">Шаг 3. </span>Черновики и правки</h3>
+                <p class="text-s">Согласуем ракурсы, свет и материалы. Два круга правок входят в цену</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card step-card">
+              <p class="step-card__num title-l" aria-hidden="true">04</p>
+              <div class="step-card__body">
+                <h3 class="title-m"><span class="visually-hidden">Шаг 4. </span>Финальные файлы</h3>
+                <p class="text-s">Рендеры и видео в нужном формате, исходники по договорённости</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <a class="btn btn--secondary steps__cta" href="brief.html">Заполнить бриф <img class="icon for-dark" src="icons/arrow-right-text-dark.svg" width="24" height="24" alt=""><img class="icon for-light" src="icons/arrow-right-text-light.svg" width="24" height="24" alt=""></a>
+      </div>
+    </section>
+
+    <!-- КЛИЕНТЫ -->
+    <section class="section section--tight-top" id="clients" aria-labelledby="clients-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="overline">Клиенты</p>
+            <h2 class="section-head__title title-l" id="clients-title">С кем я уже работал</h2>
+          </div>
+        </div>
+        <ul class="clients-list">
+          <li>
+            <figure class="card client-card">
+              <blockquote class="client-card__quote"><p>Промышленная визуализация оборудования для каталогов и сайта компании.</p></blockquote>
+              <figcaption class="client-card__author">
+                <span class="client-card__avatar" aria-hidden="true">W</span>
+                <span>
+                  <span class="client-card__name">WASSMA</span>
+                  <span class="client-card__project">Кейсы для WASSMA / 2025</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="card client-card">
+              <blockquote class="client-card__quote"><p>Совместный проект со студией PushKeen: 3D-элементы для каталога.</p></blockquote>
+              <figcaption class="client-card__author">
+                <span class="client-card__avatar" aria-hidden="true">P</span>
+                <span>
+                  <span class="client-card__name">PushKeen</span>
+                  <span class="client-card__project">СЕТКА × PushKeen / 2026</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="card client-card">
+              <blockquote class="client-card__quote"><p>Визуализация арт-пространства стрит-арт лавки СЕТКА.</p></blockquote>
+              <figcaption class="client-card__author">
+                <span class="client-card__avatar" aria-hidden="true">С</span>
+                <span>
+                  <span class="client-card__name">СЕТКА</span>
+                  <span class="client-card__project">СЕТКА × PushKeen / 2026</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__banner">
+          <div class="cta__text">
+            <h2 class="title-l" id="cta-title">Есть задача? Опишите её за 3 минуты</h2>
+            <p class="cta__desc">Бриф из двух шагов: услуга и задача, затем сроки и контакты. Отвечу с оценкой стоимости.</p>
+          </div>
+          <a class="btn btn--primary" href="brief.html">Обсудить проект <img class="icon" src="icons/arrow-right-ink.svg" width="24" height="24" alt=""></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__about">
+          <a class="logo" href="index.html" aria-label="NIKLIKS — на главную">
+            <img class="icon logo__mark for-dark" src="icons/logo-dark.svg" width="54" height="32" alt=""><img class="icon logo__mark for-light" src="icons/logo-light.svg" width="54" height="32" alt="">
+            <span class="logo__name">NIKLIKS</span>
+          </a>
+          <p class="text-s">3D Generalist / Hard-Surface Artist. Промышленная и sci-fi визуализация: от&nbsp;digital twin реальной техники до концептов для игр и каталогов.</p>
+          <span class="tag tag--success">Свободен для заказа</span>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-sections">
+          <h2 class="footer__col-title" id="footer-sections">Разделы</h2>
+          <ul class="footer__links">
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="index.html#services">Услуги и цены</a></li>
+            <li><a href="https://nikliks.ru/about/">Обо мне</a></li>
+            <li><a href="brief.html">Бриф</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__col-title">Контакты</h2>
+          <ul class="footer__links">
+            <li><a href="https://t.me/nikliks_off"><img class="icon for-dark" src="icons/telegram-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/telegram-light.svg" width="16" height="16" alt="">Telegram</a></li>
+            <li><a href="mailto:nikliks-off@yandex.com"><img class="icon for-dark" src="icons/mail-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/mail-light.svg" width="16" height="16" alt="">Почта</a></li>
+            <li><a href="tel:+71234567890"><img class="icon for-dark" src="icons/phone-dark.svg" width="16" height="16" alt=""><img class="icon for-light" src="icons/phone-light.svg" width="16" height="16" alt="">+7 (123) 456-78-90</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__col-title">Документы</h2>
+          <ul class="footer__links">
+            <li><a href="https://nikliks.ru/privacy-policy/">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 NIKLIKS / Вадим Никулин</p>
+        <p>Учебный проект WEB-DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
